@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starry Night for SamSweetSparkle</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300&display=swap');
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            /* Deep space with nebula hints */
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(76, 29, 149, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(15, 118, 110, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+        }
+
+        /* --- The Stars --- */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- The Lunar Eclipse Moon (Top Left) --- */
+        .moon {
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            /* Lunar Eclipse Gradient */
+            background: radial-gradient(circle at 30% 30%, #d96c45, #5e1512);
+            box-shadow: 0 0 35px 5px rgba(217, 108, 69, 0.4);
+            z-index: 1;
+        }
+
+        /* Optional: Subtle crater effect */
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            box-shadow: 25px 10px 0 -5px rgba(0, 0, 0, 0.1), 
+                        10px 40px 0 -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Text Content --- */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 80%;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            margin: 0;
+            color: #87CEEB;
+        }
+
+        /* Static Message Text */
+        .message {
+            margin-top: 10px;
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            text-align: center;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        /* --- Profile Picture --- */
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #87CEEB;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(135, 206, 235, 0.6);
+        }
+
+        /* Shooting Star Animation (Optional decoration) */
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,1));
+            opacity: 0;
+            animation: shoot linear infinite;
+        }
+
+        .s1 { top: 50%; left: 0; animation-duration: 5s; animation-delay: 0s; }
+        .s2 { top: 15%; left: 10%; animation-duration: 7s; animation-delay: 2s; }
+        .s3 { top: 30%; left: 5%; animation-duration: 4s; animation-delay: 5s; }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateX(500px) translateY(200px); opacity: 0; }
+        }
+
+        /* --- Landscape Design --- */
+        .mountains-back {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35vh;
+            background: linear-gradient(to bottom, #1c2533, #050608);
+            clip-path: polygon(0% 100%, 15% 40%, 35% 70%, 60% 30%, 85% 60%, 100% 20%, 100% 100%);
+            z-index: 2;
+        }
+
+        .mountains-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20vh;
+            background: linear-gradient(to bottom, #0f141c, #000);
+            clip-path: polygon(0% 100%, 0% 60%, 25% 90%, 50% 40%, 75% 80%, 100% 50%, 100% 100%);
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="moon"></div>
+    <div class="shooting-star s1"></div>
+    <div class="shooting-star s2"></div>
+    <div class="shooting-star s3"></div>
+    <div id="stars-container"></div>
+    <div class="mountains-back"></div>
+    <div class="mountains-front"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <img src="c:\Users\admin\Pictures\images.jpg" class="profile-picture">
+        <h1>SamSweetSparkle</h1>
+        <!-- Edit your message here in the code -->
+        <p class="message">HAPPY BIRTHDAY MY SAMSWEETSPARKLE!!!</p>
+        <p class="message">I LOVE YOU SO MUCH POOOO</p>
+        <p class="message">ENJOY YOUR DAY PO AND GOOD LUCK SA DEFENSE MO BUKAS!!! 
+           <br> PASENSYA NA PO KUNG ITO LANG KINAYA HEHEHEHE NAGING BUSY PO KASI TAYO NITONG WEEK EH
+        <br> TANDAAN MO PO NA PALAGI LANG AKO NAKAALALAY SA'YO KAHIT ALAM KO NA HINDI MO NEED PO HEHEHEHE AND THANK YOU PO KASI DUMATING IKAW/KAYO SA BUHAY KO </p>
+    </div>
+
+    <script>
+        // JavaScript to generate random stars
+        const starContainer = document.getElementById('stars-container');
+        const starCount = 150; // Number of stars
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 2.5;
+            
+            // Random animation delay so they don't all twinkle together
+            const duration = Math.random() * 3 + 2; // 2s to 5s
+            
+            star.style.left = x + 'vw';
+            star.style.top = y + 'vh';
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.animationDuration = duration + 's';
+            
+            starContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
